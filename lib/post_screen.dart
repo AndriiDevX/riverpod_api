@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_api/post_detail_screen.dart';
 import 'post_provider.dart';
+import 'post_detail_screen.dart';
 
 class PostScreen extends ConsumerWidget {
   const PostScreen({super.key});
@@ -21,6 +23,9 @@ class PostScreen extends ConsumerWidget {
               child: ListTile(
                 title: Text(post.title),
                 subtitle: Text(post.body),
+                onTap: () => Navigator.push(context,
+                MaterialPageRoute(builder: (context) => PostDetailScreen(post: post)),
+                ),
               ),
             );
           },
